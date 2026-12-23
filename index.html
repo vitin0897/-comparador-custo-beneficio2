@@ -1,2 +1,60 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Comparador de custo-benefício</title></head><body><h1>Comparador de custo-benefício</h1><p>Configuração inicial.</p></body></html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#176b55"><meta name="description" content="Compare preços por quilo ou por litro e descubra qual produto compensa mais.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png">
+<title>Comparador de Custo-Benefício</title>
+<style>
+:root{color-scheme:light;--green:#176b55;--green2:#e8f4ef;--ink:#18231f;--muted:#68756f;--line:#dce5e0;--bg:#f5f8f6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+main{width:min(760px,100%);margin:0 auto;padding:24px 16px 40px}header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:22px}
+h1{font-size:clamp(1.45rem,5vw,2rem);line-height:1.15;margin:0 0 7px}.sub{margin:0;color:var(--muted);font-size:.94rem}
+button,input{font:inherit}.install{border:0;background:var(--green);color:white;border-radius:12px;padding:11px 14px;font-weight:650;white-space:nowrap;cursor:pointer}.install[hidden]{display:none}
+.unit-box,.product,.winner{background:white;border:1px solid var(--line);border-radius:16px}.unit-box{padding:16px;margin-bottom:14px}.label{display:block;font-weight:650;margin-bottom:9px}
+.segmented{display:grid;grid-template-columns:1fr 1fr;gap:7px;background:#edf2ef;padding:5px;border-radius:12px}.segmented button{border:0;border-radius:9px;padding:10px;color:#52615a;background:transparent;cursor:pointer;font-weight:650}.segmented button.active{background:white;color:var(--green);box-shadow:0 1px 4px #00000012}
+.products{display:grid;gap:12px}.product{padding:15px}.product-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.product h2{font-size:1rem;margin:0}.number{color:var(--muted);font-size:.82rem;font-weight:700}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}label.field{display:block;color:var(--muted);font-size:.83rem;font-weight:600}
+input{width:100%;margin-top:5px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);outline:none}input:focus{border-color:var(--green);box-shadow:0 0 0 3px #176b551a}
+.result{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:13px;padding-top:12px;border-top:1px solid #edf1ee}.result-label{color:var(--muted);font-size:.86rem}.result-value{font-size:1.08rem;font-weight:750;font-variant-numeric:tabular-nums}
+.winner{margin-top:16px;padding:16px;background:var(--green2);border-color:#c7e2d5}.winner strong{display:block;color:var(--green);font-size:1.02rem;margin-bottom:3px}.winner p{margin:0;font-size:.92rem}
+.hint{color:var(--muted);font-size:.82rem;margin:15px 2px 0}.actions{display:flex;justify-content:flex-end;margin-top:14px}.clear{background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer}
+footer{text-align:center;color:var(--muted);font-size:.78rem;margin-top:24px}@media(max-width:480px){header{display:block}.install{margin-top:14px;width:100%}}
+</style></head>
+<body><main>
+<header><div><h1>Comparador de custo-benefício</h1><p class="sub">Informe o preço e a quantidade para descobrir qual produto compensa mais.</p></div><button class="install" id="installBtn" hidden>＋ Instalar app</button></header>
+<section class="unit-box" aria-label="Unidade de comparação"><span class="label">O que você quer comparar?</span><div class="segmented"><button type="button" id="gramsBtn" class="active" aria-pressed="true">Gramas → preço/kg</button><button type="button" id="mlBtn" aria-pressed="false">ml → preço/L</button></div></section>
+<section class="products" id="products">
+<article class="product" data-product="0"><div class="product-top"><h2>Produto 1</h2><span class="number">OPÇÃO 1</span></div><div class="fields">
+<label class="field">Nome (opcional)<input class="name" type="text" placeholder="Ex.: Marca A" autocomplete="off"></label>
+<label class="field">Preço (R$)<input class="price" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></label>
+<label class="field quantity-label">Quantidade (g)<input class="quantity" type="number" min="0" step="any" inputmode="decimal" placeholder="Ex.: 500"></label>
+<div class="result"><span class="result-label">Preço por kg</span><span class="result-value">—</span></div></div></article><article class="product" data-product="1"><div class="product-top"><h2>Produto 2</h2><span class="number">OPÇÃO 2</span></div><div class="fields">
+<label class="field">Nome (opcional)<input class="name" type="text" placeholder="Ex.: Marca B" autocomplete="off"></label>
+<label class="field">Preço (R$)<input class="price" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></label>
+<label class="field quantity-label">Quantidade (g)<input class="quantity" type="number" min="0" step="any" inputmode="decimal" placeholder="Ex.: 500"></label>
+<div class="result"><span class="result-label">Preço por kg</span><span class="result-value">—</span></div></div></article><article class="product" data-product="2"><div class="product-top"><h2>Produto 3</h2><span class="number">OPÇÃO 3</span></div><div class="fields">
+<label class="field">Nome (opcional)<input class="name" type="text" placeholder="Ex.: Marca C" autocomplete="off"></label>
+<label class="field">Preço (R$)<input class="price" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></label>
+<label class="field quantity-label">Quantidade (g)<input class="quantity" type="number" min="0" step="any" inputmode="decimal" placeholder="Ex.: 500"></label>
+<div class="result"><span class="result-label">Preço por kg</span><span class="result-value">—</span></div></div></article>
+</section>
+<section class="winner" id="winner" aria-live="polite"><strong>Resultado da comparação</strong><p>Preencha o preço e a quantidade de pelo menos dois produtos para ver qual tem o melhor custo-benefício.</p></section>
+<div class="actions"><button class="clear" id="clearBtn" type="button">Limpar comparação</button></div>
+<p class="hint">A comparação considera somente o preço por kg ou por litro. Confira se os produtos são equivalentes em qualidade e composição.</p><footer>Seus cálculos são feitos no próprio aparelho.</footer>
+</main>
+<script>
+(()=>{let unit='g';const cards=[...document.querySelectorAll('.product')];const money=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});const unitName=()=>unit==='g'?'kg':'L';
+function calculate(){const valid=[];cards.forEach((card,index)=>{const p=card.querySelector('.price'),q=card.querySelector('.quantity'),price=Number(p.value),qty=Number(q.value),out=card.querySelector('.result-value');card.querySelector('.result-label').textContent='Preço por '+unitName();out.textContent='—';card.style.borderColor='';if(p.value!==''&&q.value!==''&&Number.isFinite(price)&&Number.isFinite(qty)&&price>=0&&qty>0){const value=price/qty*1000;out.textContent=money(value);valid.push({card,index,value,name:card.querySelector('.name').value.trim()||'Produto '+(index+1)});}});
+const winner=document.getElementById('winner');if(valid.length<2){winner.innerHTML='<strong>Resultado da comparação</strong><p>Preencha o preço e a quantidade de pelo menos dois produtos para ver qual tem o melhor custo-benefício.</p>';return;}
+valid.sort((a,b)=>a.value-b.value);const best=valid[0],tied=valid.filter(x=>Math.abs(x.value-best.value)<0.000001);tied.forEach(x=>x.card.style.borderColor='#23966d');
+const msg=tied.length>1?'Empate entre '+tied.map(x=>x.name).join(' e ')+': '+money(best.value)+' por '+unitName()+'.':best.name+' compensa mais: '+money(best.value)+' por '+unitName()+'.';
+winner.innerHTML='<strong>Melhor custo-benefício</strong><p>'+msg+'</p><p style="margin-top:7px;color:#52615a;font-size:.84rem">'+valid.map(x=>x.name+': '+money(x.value)).join(' · ')+'</p>';
+}
+function setUnit(next){unit=next;document.getElementById('gramsBtn').classList.toggle('active',unit==='g');document.getElementById('mlBtn').classList.toggle('active',unit==='ml');document.getElementById('gramsBtn').setAttribute('aria-pressed',String(unit==='g'));document.getElementById('mlBtn').setAttribute('aria-pressed',String(unit==='ml'));document.querySelectorAll('.quantity-label').forEach(label=>{label.firstChild.textContent='Quantidade ('+unit+')';});calculate();}
+document.getElementById('gramsBtn').addEventListener('click',()=>setUnit('g'));document.getElementById('mlBtn').addEventListener('click',()=>setUnit('ml'));document.querySelectorAll('input').forEach(input=>input.addEventListener('input',calculate));
+document.getElementById('clearBtn').addEventListener('click',()=>{document.querySelectorAll('input').forEach(input=>input.value='');calculate();});
+let deferredPrompt;const installBtn=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredPrompt=event;installBtn.hidden=false;});installBtn.addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;installBtn.hidden=true;});window.addEventListener('appinstalled',()=>{installBtn.hidden=true;});
+if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+})();
+</script></body></html>
